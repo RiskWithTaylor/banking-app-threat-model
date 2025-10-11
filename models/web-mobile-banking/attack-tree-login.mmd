@@ -1,0 +1,13 @@
+flowchart TD
+  A[Account Takeover] --> B{Acquire Credentials}
+  B --> B1[Phishing]
+  B --> B2[Credential Stuffing]
+  B --> B3[Malware/Keylogger]
+  A --> C{Bypass MFA}
+  C --> C1[SIM Swap]
+  C --> C2[Push Fatigue]
+  C --> C3[OAuth Token Theft]
+  A --> D{Persist Access}
+  D --> D1[Add new device]
+  D --> D2[Change recovery email]
+  D --> D3[Enroll attacker MFA]

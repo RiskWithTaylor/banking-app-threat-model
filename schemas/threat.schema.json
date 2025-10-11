@@ -1,0 +1,68 @@
+{
+  "$id": "https://ekrider.io/schemas/threat.schema.json",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "likelihood",
+    "impact",
+    "risk",
+    "mitigations",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "stride": {
+      "type": "string"
+    },
+    "likelihood": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "impact": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "risk": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25
+    },
+    "detections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mitigations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "Planned",
+        "In Progress",
+        "Mitigated",
+        "Accepted"
+      ]
+    },
+    "owner": {
+      "type": "string"
+    }
+  }
+}

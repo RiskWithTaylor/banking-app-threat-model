@@ -1,0 +1,16 @@
+%% Sequence diagram for login
+sequenceDiagram
+  participant U as User (Device)
+  participant W as Web/Mobile App
+  participant A as Auth Service (OIDC)
+  participant B as Backend API
+  participant C as Core Banking
+
+  U->>W: Submit credentials / WebAuthn
+  W->>A: OIDC AuthN (PKCE + state)
+  A-->>W: ID Token + Access Token
+  W->>B: Access protected endpoint (JWT)
+  B->>C: Retrieve account summary (mTLS)
+  C-->>B: Account data
+  B-->>W: Response
+  W-->>U: Dashboard

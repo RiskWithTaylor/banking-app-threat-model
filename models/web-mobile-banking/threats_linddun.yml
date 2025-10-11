@@ -1,0 +1,12 @@
+version: 1
+privacy_threats:
+  - id: LINDDUN-IDENT-002
+    title: "Telemetry reveals PII via URL or headers"
+    category: "Identifiability"
+    description: "PII included in client telemetry or URLs allows third parties to identify users."
+    likelihood: 3
+    impact: 4
+    risk: 12
+    mitigations:
+      - "Pseudonymize telemetry; avoid PII in URLs; signed/secure logging pipeline"
+    status: "Planned"

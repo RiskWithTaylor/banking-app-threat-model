@@ -1,0 +1,21 @@
+{
+  "$id": "https://ekrider.io/schemas/asset.schema.json",
+  "type": "object",
+  "required": [
+    "name",
+    "classification"
+  ],
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "classification": {
+      "enum": [
+        "Secret",
+        "Confidential",
+        "Internal",
+        "Public"
+      ]
+    }
+  }
+}

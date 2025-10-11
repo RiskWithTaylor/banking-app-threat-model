@@ -1,0 +1,41 @@
+version: 1
+threats:
+  - id: STRIDE-AUTH-001
+    title: "Credential stuffing on login"
+    stride: "Repudiation, Elevation of Privilege"
+    description: "Bots reuse leaked creds to take over accounts."
+    preconditions:
+      - "Public login endpoint"
+      - "Common email/username scheme"
+    likelihood: 4
+    impact: 5
+    risk: 20
+    detections:
+      - "Behavior analytics: IP/device velocity, impossible travel"
+      - "WAF bot management signals"
+    mitigations:
+      - "Mandatory MFA after risk score > threshold"
+      - "Credential stuffing protections / rate limiting"
+      - "Passwordless or WebAuthn for high-value actions"
+    mappings:
+      - "PSD2:SCA"
+      - "DORA:ICT risk mgmt, incident reporting"
+      - "PCI-DSS-4.0:8,10"
+    status: "Planned"
+    owner: "appsec@ekrider"
+
+  - id: STRIDE-TAMPER-004
+    title: "Session fixation via OAuth redirect tampering"
+    stride: "Tampering"
+    description: "Manipulated redirect_uri binds victim session to attacker."
+    likelihood: 3
+    impact: 4
+    risk: 12
+    mitigations:
+      - "Strict allowlist for redirect_uri"
+      - "PKCE + state verification"
+      - "SameSite=strict + short token TTL; rotate on privilege change"
+    mappings:
+      - "PSD2:SCA"
+      - "NIST 800-63B"
+    status: "In Progress"

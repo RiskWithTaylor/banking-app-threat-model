@@ -1,0 +1,22 @@
+system: "Retail Banking App"
+component: "Web & Mobile Frontends"
+description: "Customer channels for auth, balance, transfers, bill pay."
+trust_boundaries:
+  - "Public Internet → WAF/CDN"
+  - "WAF/CDN → App/API Tier"
+  - "App/API Tier → Core Banking"
+data_assets:
+  - name: "PII"
+    classification: "Confidential"
+  - name: "Auth tokens"
+    classification: "Secret"
+  - name: "Account data"
+    classification: "Confidential"
+entry_points:
+  - "Login form"
+  - "Device binding/registration"
+  - "Payments/transfer initiation"
+dependencies:
+  - "OIDC provider"
+  - "Push notifications"
+  - "3rd-party KYC/AML"

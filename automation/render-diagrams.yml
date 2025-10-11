@@ -1,0 +1,27 @@
+name: Render Mermaid Diagrams
+on:
+  pull_request:
+    paths:
+      - 'models/**/*.mmd'
+      - 'docs/diagrams/*.mmd'
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm i -g @mermaid-js/mermaid-cli
+      - name: Render Mermaid in models
+        run: |
+          mkdir -p rendered
+          for f in $(git ls-files '*.mmd'); do
+            out="rendered/${f%.mmd}.png"
+            mkdir -p "$(dirname "$out")"
+            mmdc -i "$f" -o "$out"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mermaid-pngs
+          path: rendered
